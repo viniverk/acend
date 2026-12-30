@@ -115,13 +115,13 @@ $("#dProd").addEventListener("close", () => { const u = new URL(location); u.sea
 $("#busca").oninput = render; $("#ordem").onchange = render; $("#abreCar").onclick = verCarrinho; $("#todos").onclick = () => filtrar("");
 
 $("#nav").innerHTML = CATS.map(c => `<a href="#catalogo" data-cat="${c.id}">${c.nome}</a>`).join("");
-const CORES = {biblias:"#17463f", livros:"#e4572e", papelaria:"#1f2f4a", camisas:"#20252a"};
+const CORES = {biblias:"#0b0e0d", livros:"#30c9b9", papelaria:"#0b0e0d", camisas:"#ffffff"};
 $("#cats").innerHTML = CATS.map(c => `<button data-cat="${c.id}" style="background:var(--${c.id})">${c.nome}${arte({cat:c.id, cor:CORES[c.id]})}</button>`).join("");
-$("#pilha").innerHTML = arte({cat:"livros", cor:"#e4572e"}) + arte({cat:"camisas", cor:"#f6f4ec"}) + arte({cat:"biblias", cor:"#2f7a68"});
+$("#pilha").innerHTML = arte({cat:"livros", cor:"#ffffff"}) + arte({cat:"camisas", cor:"#ffffff"}) + arte({cat:"biblias", cor:"#30c9b9"});
 
 carregarDados().then(d => {
   LOJA = d.loja; PRODUTOS = d.produtos.filter(p => p.ativo !== false && CATS.some(c => c.id === p.cat));
-  document.querySelectorAll("[data-nome]").forEach(x => x.textContent = LOJA.nome || "Acend");
+  document.querySelectorAll("[data-nome]").forEach(x => x.textContent = LOJA.nome || "Sou Acend");
   $("#demo").hidden = !LOJA.demonstracao;
   const ig = /^https:\/\//.test(LOJA.instagram || "") ? LOJA.instagram : "";
   $("#contatos").innerHTML = [zap() && `<a href="https://wa.me/${zap()}">WhatsApp</a>`, ig && `<a href="${esc(ig)}">Instagram</a>`, LOJA.email && `<a href="mailto:${esc(LOJA.email)}">${esc(LOJA.email)}</a>`].filter(Boolean).join(" &nbsp; ");

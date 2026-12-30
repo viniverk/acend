@@ -27,7 +27,7 @@ function listar() {
   $("#lista").innerHTML = PRODUTOS.map(p => `<div class="lp"><div class="foto" style="background:var(--${p.cat})">${figura(p)}</div><div><b>${esc(p.nome)}</b><div class="det">${esc(CATS.find(c => c.id === p.cat)?.nome)}, ${brl(p.preco)}${p.ativo === false ? ", oculto" : ""}</div></div><span class="est">${totalEstoque(p)} em estoque</span><button class="btn leve" data-ed="${+p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button></div>`).join("") || "<p>Nenhum produto ainda. Clique em Novo produto para começar.</p>";
 }
 function editar(id) {
-  const p = PRODUTOS.find(x => x.id === id) || {cat:"biblias", cor:"#17463f", estoque:1}, novo = !id;
+  const p = PRODUTOS.find(x => x.id === id) || {cat:"biblias", cor:"#0b0e0d", estoque:1}, novo = !id;
   $("#dEd").innerHTML = `<h2>${novo ? "Novo produto" : "Editar produto"}</h2><form class="form" id="fEd">
     <label class="tudo">Nome<input class="campo" name="nome" required maxlength="120" value="${esc(p.nome)}"></label>
     <label>Categoria<select class="campo" name="cat">${CATS.map(c => `<option value="${c.id}" ${c.id === p.cat ? "selected" : ""}>${c.nome}</option>`).join("")}</select></label>

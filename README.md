@@ -1,4 +1,4 @@
-# Acend
+# Sou Acend
 
 Loja de Bíblias, livros cristãos, papelaria e camisas. Site estático, com pedido pelo WhatsApp e painel do lojista.
 

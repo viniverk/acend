@@ -7,7 +7,8 @@ const CATS = [
 ];
 const FB = window.ACEND_FIREBASE || {};
 const temFB = () => !!(FB.apiKey && FB.projectId);
-const FS = () => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+const BANCO = () => `projects/${FB.projectId}/databases/${FB.banco || "(default)"}/documents`;
+const FS = () => `https://firestore.googleapis.com/v1/${BANCO()}`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = v => (+v || 0).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});

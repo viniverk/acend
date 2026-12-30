@@ -18,7 +18,7 @@ async function token() {
 /* Grava tudo de uma vez: ou salva todas as mudanças, ou nenhuma. {"produtos/1": objeto, "custos/1": null (apaga)} */
 async function gravar(mud) {
   if (!temFB()) return;
-  const base = `projects/${FB.projectId}/databases/(default)/documents/`, l = Object.entries(mud);
+  const base = BANCO() + "/", l = Object.entries(mud);
   for (let i = 0; i < l.length; i += 400) {
     const writes = l.slice(i, i + 400).map(([d, o]) => o ? {update:{name:base + d, fields:{json:{stringValue:JSON.stringify(o)}}}} : {delete:base + d});
     const r = await fetch(FS() + ":commit", {method:"POST", headers:{Authorization:"Bearer " + await token(), "Content-Type":"application/json"}, body:JSON.stringify({writes})});

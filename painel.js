@@ -25,17 +25,7 @@ async function gravar(mud) {
     if (!r.ok) throw new Error(r.status === 403 ? "Sem permissão: publique as regras do arquivo firestore.rules com o seu e-mail." : "Não salvou (erro " + r.status + "). Tente de novo.");
   }
 }
-async function lerPrivado(colecao) {
-  const l = []; let pg = "";
-  do {
-    const r = await fetch(`${FS()}/${colecao}?pageSize=300${pg ? "&pageToken=" + encodeURIComponent(pg) : ""}`, {headers:{Authorization:"Bearer " + await token()}});
-    if (!r.ok) throw new Error(r.status === 403 ? "Sem permissão para ler custos e vendas: publique as regras do arquivo firestore.rules com o seu e-mail." : "Não consegui ler custos e vendas (erro " + r.status + ").");
-    const j = await r.json();
-    for (const d of j.documents || []) l.push(JSON.parse(d.fields.json.stringValue));
-    pg = j.nextPageToken || "";
-  } while (pg);
-  return l;
-}
+const lerPrivado = async colecao => consultar(colecao, await token());
 /* Sem Firebase, o painel guarda tudo neste navegador */
 function guardarLocal() {
   if (temFB()) return true;

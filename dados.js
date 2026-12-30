@@ -36,16 +36,17 @@ async function carregarLoja() {
 function erroFS(status) {
   return Object.assign(new Error(status === 404 ? "O banco Firestore ainda não foi criado no Firebase." : status === 403 ? "O banco está fechado: publique as regras do Firestore." : "O banco não respondeu (erro " + status + "). Tente de novo."), {status});
 }
+/* Lê uma coleção inteira por consulta (runQuery): a listagem simples é recusada neste banco, mesmo com as regras certas */
+async function consultar(colecao, token) {
+  const r = await fetch(`${FS()}:runQuery?key=${FB.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json", ...(token ? {Authorization:"Bearer " + token} : {})}, body:JSON.stringify({structuredQuery:{from:[{collectionId:colecao}]}})});
+  if (!r.ok) throw erroFS(r.status);
+  const l = [];
+  for (const x of await r.json()) if (x.document) { try { l.push(JSON.parse(x.document.fields.json.stringValue)); } catch (e) { console.error("Registro com problema em " + colecao, e); } }
+  return l;
+}
 async function carregarDados() {
   if (!temFB()) return dadosDosArquivos();
-  const produtos = []; let pg = "";
-  do {
-    const r = await fetch(`${FS()}/produtos?pageSize=300&key=${FB.apiKey}${pg ? "&pageToken=" + encodeURIComponent(pg) : ""}`);
-    if (!r.ok) throw erroFS(r.status);
-    const j = await r.json();
-    for (const d of j.documents || []) { try { produtos.push(JSON.parse(d.fields.json.stringValue)); } catch (e) {} }
-    pg = j.nextPageToken || "";
-  } while (pg);
+  const produtos = await consultar("produtos");
   const r = await fetch(`${FS()}/config/loja?key=${FB.apiKey}`);
   if (!r.ok && r.status !== 404) throw erroFS(r.status);
   const loja = r.ok ? JSON.parse((await r.json()).fields.json.stringValue) : await lerJSON("loja.json");

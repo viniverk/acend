@@ -1,0 +1,14 @@
+[
+ {"id":1,"cat":"biblias","nome":"Bíblia de estudo, capa dura","detalhe":"Letra grande","preco":149.9,"estoque":5,"cor":"#17463f","destaque":true,"descricao":"Produto de exemplo. Troque pelo nome, tradução, editora e medidas da Bíblia que você vai vender."},
+ {"id":2,"cat":"biblias","nome":"Bíblia slim, capa macia","detalhe":"Leve para a bolsa","preco":79.9,"estoque":8,"cor":"#8c2f39","descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":3,"cat":"biblias","nome":"Bíblia para anotações","detalhe":"Margem larga","preco":129.9,"estoque":3,"cor":"#d9902f","novo":true,"descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":4,"cat":"livros","nome":"Livro devocional diário","detalhe":"365 leituras","preco":49.9,"de":59.9,"estoque":10,"cor":"#e4572e","destaque":true,"descricao":"Produto de exemplo. Troque pelo título, autor, editora e número de páginas."},
+ {"id":5,"cat":"livros","nome":"Livro sobre oração","detalhe":"Vida cristã","preco":39.9,"estoque":6,"cor":"#2d5d8c","descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":6,"cat":"livros","nome":"Livro infantil de histórias bíblicas","detalhe":"Ilustrado","preco":44.9,"estoque":0,"cor":"#5a8f3c","descricao":"Produto de exemplo. Está sem estoque para mostrar como fica na vitrine."},
+ {"id":7,"cat":"papelaria","nome":"Caderno de sermões","detalhe":"Capa dura, pautado","preco":34.9,"estoque":12,"cor":"#1f2f4a","destaque":true,"descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":8,"cat":"papelaria","nome":"Planner de leitura bíblica","detalhe":"12 meses","preco":54.9,"estoque":7,"cor":"#c4683f","novo":true,"descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":9,"cat":"papelaria","nome":"Kit de marcadores de página","detalhe":"6 unidades","preco":14.9,"estoque":20,"cor":"#6d4a7d","descricao":"Produto de exemplo. Troque pelas informações reais."},
+ {"id":10,"cat":"camisas","nome":"Camisa Acend preta","detalhe":"Algodão","preco":69.9,"cor":"#20252a","tamanhos":{"P":2,"M":4,"G":4,"GG":0},"destaque":true,"descricao":"Produto de exemplo. Cada tamanho tem o próprio estoque."},
+ {"id":11,"cat":"camisas","nome":"Camisa Acend branca","detalhe":"Algodão","preco":69.9,"cor":"#f6f4ec","tamanhos":{"P":3,"M":3,"G":2,"GG":1},"descricao":"Produto de exemplo. Cada tamanho tem o próprio estoque."},
+ {"id":12,"cat":"camisas","nome":"Camisa Acend verde","detalhe":"Algodão","preco":74.9,"cor":"#2f6b57","tamanhos":{"P":1,"M":2,"G":3,"GG":2},"novo":true,"descricao":"Produto de exemplo. Cada tamanho tem o próprio estoque."}
+]

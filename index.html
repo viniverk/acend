@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acend: Bíblias, livros cristãos, papelaria e camisas</title>
+<meta name="description" content="Loja cristã com Bíblias, livros, papelaria e camisas.">
+<meta name="theme-color" content="#12362f">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="aviso" id="demo" hidden>Loja em montagem: os produtos e preços são exemplos.</div>
+<header class="topo"><div class="larg">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 32 45" aria-hidden="true"><path d="M18 0c3 10 14 16 14 29a16 16 0 0 1-32 0c0-8 5-12 7-18 3 2 5 5 5 9 4-5 6-11 6-20z" fill="#ffb81c"/></svg><span data-nome>Acend</span></a>
+  <nav aria-label="Categorias" id="nav"></nav>
+  <button class="btn" id="abreCar"><span>Carrinho (<span id="nCar">0</span>)</span></button>
+</div></header>
+<main id="inicio">
+  <section class="abre"><div class="larg">
+    <div><h1>Para ler, anotar e vestir a fé.</h1>
+    <p>Bíblias, livros cristãos, papelaria e camisas para o seu dia a dia e para presentear quem você ama.</p>
+    <a class="btn luz" href="#catalogo">Ver produtos</a></div>
+    <div class="pilha" id="pilha"></div>
+  </div></section>
+  <div class="larg">
+    <div class="cats" id="cats"></div>
+    <section id="catalogo">
+      <div class="filtros"><h2 id="titCat">Todos os produtos</h2>
+        <input class="campo" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+        <select class="campo" id="ordem" aria-label="Ordenar"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select>
+        <button class="btn leve" id="todos" hidden>Ver tudo</button>
+      </div>
+      <div class="grade" id="grade" aria-live="polite"><p class="nada">Carregando produtos...</p></div>
+    </section>
+  </div>
+  <section class="verso"><div class="larg"><blockquote>Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.</blockquote><cite>Salmo 119:105</cite></div></section>
+</main>
+<footer class="rodape"><div class="larg"><span class="logo" data-nome>Acend</span><span id="contatos"></span><a href="admin.html">Área do lojista</a></div></footer>
+<dialog id="dProd" aria-label="Detalhes do produto"></dialog>
+<dialog id="dCar" aria-label="Carrinho"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script src="loja.js"></script>
+</body>
+</html>

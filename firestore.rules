@@ -1,0 +1,10 @@
+rules_version = '2';
+// Acend: troque o e-mail abaixo pelo do login do painel antes de publicar
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ehAdmin() { return request.auth != null && request.auth.token.email in ['SEU-EMAIL-AQUI@exemplo.com']; }
+    match /produtos/{id} { allow read: if true; allow write: if ehAdmin(); }
+    match /config/{doc}  { allow read: if true; allow write: if ehAdmin(); }
+    match /{documento=**} { allow read, write: if false; }
+  }
+}

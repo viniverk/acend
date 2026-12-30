@@ -119,7 +119,7 @@ const CORES = {biblias:"#0b0e0d", livros:"#30c9b9", papelaria:"#0b0e0d", camisas
 $("#cats").innerHTML = CATS.map(c => `<button data-cat="${c.id}" style="background:var(--${c.id})">${c.nome}${arte({cat:c.id, cor:CORES[c.id]})}</button>`).join("");
 $("#pilha").innerHTML = arte({cat:"livros", cor:"#ffffff"}) + arte({cat:"camisas", cor:"#ffffff"}) + arte({cat:"biblias", cor:"#30c9b9"});
 
-carregarDados().then(d => {
+carregarLoja().then(d => {
   LOJA = d.loja; PRODUTOS = d.produtos.filter(p => p.ativo !== false && CATS.some(c => c.id === p.cat));
   document.querySelectorAll("[data-nome]").forEach(x => x.textContent = LOJA.nome || "Sou Acend");
   $("#demo").hidden = !LOJA.demonstracao;

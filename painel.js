@@ -5,7 +5,7 @@ function toast(m) { const t = $("#toast"); t.textContent = m; t.hidePopover(); t
 async function entrar(email, senha) {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email, password:senha, returnSecureToken:true})});
   const j = await r.json();
-  if (!r.ok) throw new Error(/TOO_MANY/.test(j.error?.message) ? "Muitas tentativas. Espere alguns minutos." : /INVALID|NOT_FOUND/.test(j.error?.message) ? "E-mail ou senha incorretos." : "Não foi possível entrar. Confira o config.js.");
+  if (!r.ok) throw new Error(/CONFIGURATION_NOT_FOUND|OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(j.error?.message) ? "O login por e-mail e senha ainda não foi ativado no Firebase." : /TOO_MANY/.test(j.error?.message) ? "Muitas tentativas. Espere alguns minutos." : /INVALID|NOT_FOUND/.test(j.error?.message) ? "E-mail ou senha incorretos." : "Não foi possível entrar. Confira o config.js.");
   sessao = {token:j.idToken, refresh:j.refreshToken, ate:Date.now() + (j.expiresIn - 120) * 1000};
 }
 async function token() {

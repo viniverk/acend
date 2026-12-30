@@ -23,23 +23,32 @@ async function lerJSON(arq) {
   if (!r.ok) throw new Error(arq + " " + r.status);
   return r.json();
 }
+async function dadosDosArquivos() {
+  const [produtos, loja] = await Promise.all([lerJSON("produtos.json"), lerJSON("loja.json")]);
+  return {produtos, loja};
+}
+/* Na loja: enquanto o banco não existe, está fechado ou vazio, mostra os produtos dos arquivos */
+async function carregarLoja() {
+  try { const d = await carregarDados(); return d.vazio ? await dadosDosArquivos() : d; }
+  catch (e) { if (e.status === 403 || e.status === 404) return dadosDosArquivos(); throw e; }
+}
+function erroFS(status) {
+  return Object.assign(new Error(status === 404 ? "O banco Firestore ainda não foi criado no Firebase." : status === 403 ? "O banco está fechado: publique as regras do Firestore." : "O banco não respondeu (erro " + status + "). Tente de novo."), {status});
+}
 async function carregarDados() {
-  if (!temFB()) {
-    const [produtos, loja] = await Promise.all([lerJSON("produtos.json"), lerJSON("loja.json")]);
-    return {produtos, loja};
-  }
+  if (!temFB()) return dadosDosArquivos();
   const produtos = []; let pg = "";
   do {
     const r = await fetch(`${FS()}/produtos?pageSize=300&key=${FB.apiKey}${pg ? "&pageToken=" + encodeURIComponent(pg) : ""}`);
-    if (!r.ok) throw new Error("Firestore " + r.status);
+    if (!r.ok) throw erroFS(r.status);
     const j = await r.json();
     for (const d of j.documents || []) { try { produtos.push(JSON.parse(d.fields.json.stringValue)); } catch (e) {} }
     pg = j.nextPageToken || "";
   } while (pg);
   const r = await fetch(`${FS()}/config/loja?key=${FB.apiKey}`);
-  if (!r.ok && r.status !== 404) throw new Error("Firestore " + r.status);
+  if (!r.ok && r.status !== 404) throw erroFS(r.status);
   const loja = r.ok ? JSON.parse((await r.json()).fields.json.stringValue) : await lerJSON("loja.json");
-  return {produtos: produtos.sort((a, b) => a.id - b.id), loja};
+  return {produtos: produtos.sort((a, b) => a.id - b.id), loja, vazio: !produtos.length && !r.ok};
 }
 
 /* Logo da Acend em vetor (traçada da foto do perfil @souacend). A cor segue o texto em volta. */

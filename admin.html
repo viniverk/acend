@@ -12,22 +12,33 @@ body{background:var(--fundo)}main{padding:28px 0 60px}.cx{background:#fff;border
 .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}.barra h1{font-size:1.8rem;margin-right:auto}
 .lp{display:grid;grid-template-columns:56px 1fr auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}.lp .foto{border-radius:8px}
 #login{max-width:400px;margin:40px auto}#login .form{grid-template-columns:1fr}
-#dEd{margin:auto;width:min(680px,100% - 28px);max-height:calc(100dvh - 28px);border-radius:14px;padding:24px}#dEd h2{margin-bottom:16px}
+#dEd,#dVenda{margin:auto;width:min(680px,100% - 28px);max-height:calc(100dvh - 28px);border-radius:14px;padding:24px}dialog h2{margin-bottom:16px}
+.abas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}.abas [aria-pressed=true]{background:var(--tinta);color:#fff}.abas #sair{margin-left:auto}
+.conta{background:var(--fundo);border-radius:8px;padding:12px 14px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}.nums .cx{padding:18px}.nums span{color:var(--suave);font-weight:600}.nums strong{display:block;font:800 1.7rem/1.2 var(--tit);margin:4px 0}.nums small{color:var(--suave);font-size:.9rem}
+.bloco{margin-bottom:14px}#aba-dash h2{font-size:1.25rem;margin-bottom:14px}.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.graf{position:relative}.graf svg{display:block;width:100%;height:auto;overflow:visible}.graf text{font:500 12px var(--corpo);fill:var(--suave)}.graf .b:hover path,.graf .b:focus path{fill:var(--tinta)}.graf .b{outline:none}
+.dica{position:absolute;pointer-events:none;background:var(--tinta);color:#fff;border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:pre;transform:translate(-50%,-100%)}
+.rola{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 8px;border-top:1px solid var(--linha);white-space:nowrap}th{border:0;color:var(--suave);font-size:.9rem}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px;padding-left:0}
+summary{cursor:pointer;font-weight:600;margin-top:12px;padding:6px 0}.neg{color:#a52f10}.mini{min-height:40px;padding:6px 12px;font-size:.92rem}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 76px 100px 44px;gap:8px;align-items:end}.li .x{position:static;border:1.5px solid #84918e}
+@media(max-width:900px){.nums{grid-template-columns:1fr 1fr}.dois{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.nums strong{font-size:1.3rem}.nums .cx{padding:14px}.li{grid-template-columns:1fr 1fr 44px}.li label:first-child{grid-column:1/-1}}
 @media(max-width:560px){.form{grid-template-columns:1fr}.lp{grid-template-columns:48px 1fr auto}.lp .est{display:none}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="larg"><a class="logo" href="index.html" data-logo></a><a class="btn leve" style="margin-left:auto" href="index.html">Ver loja</a></div></header>
-<div class="aviso" id="demo" hidden>Demonstração: o Firebase ainda não está ligado, então nada do que você mudar aqui aparece na loja.</div>
+<div class="aviso" id="demo" hidden>O Firebase ainda não está ligado: o que você cadastrar fica só neste navegador e não aparece na loja.</div>
 <main class="larg">
   <form class="cx" id="login" hidden><h1 style="margin-bottom:16px">Entrar no painel</h1><div class="form">
     <label>E-mail<input class="campo" name="email" type="email" autocomplete="username" required></label>
     <label>Senha<input class="campo" name="senha" type="password" autocomplete="current-password" required></label>
     <p class="erro" id="eLogin" role="alert"></p><button class="btn">Entrar</button></div></form>
   <div id="painel" hidden>
-    <div class="barra"><h1>Produtos</h1><button class="btn leve" id="importar" hidden>Importar exemplos</button><button class="btn" id="novo">Novo produto</button><button class="btn leve" id="sair" hidden>Sair</button></div>
-    <div class="cx" id="lista"></div>
-    <div class="barra" style="margin-top:34px"><h1>Dados da loja</h1></div>
+    <div class="abas"><button class="btn leve" data-aba="dash">Dashboard</button><button class="btn leve" data-aba="prod">Produtos</button><button class="btn leve" data-aba="dados">Dados da loja</button><button class="btn leve" id="sair" hidden>Sair</button></div>
+    <section id="aba-dash"></section>
+    <section id="aba-prod" hidden><div class="barra"><h1>Produtos</h1><button class="btn leve" id="importar" hidden>Importar produtos</button><button class="btn luz" id="novo">+ Add produto</button></div><div class="cx" id="lista"></div></section>
+    <section id="aba-dados" hidden><div class="barra"><h1>Dados da loja</h1></div>
     <form class="cx form" id="fLoja">
       <label>Nome da loja<input class="campo" name="nome" required></label>
       <label>WhatsApp<input class="campo" name="whatsapp" inputmode="tel" placeholder="5547999999999"><small>Com 55 e DDD</small></label>
@@ -39,9 +50,9 @@ body{background:var(--fundo)}main{padding:28px 0 60px}.cx{background:#fff;border
       <label class="tudo">Local de retirada<input class="campo" name="retirada"><small>Vazio: sem opção de retirada</small></label>
       <label class="marca tudo"><input type="checkbox" name="demonstracao"> Mostrar a faixa "loja em montagem"</label>
       <button class="btn tudo">Salvar dados da loja</button>
-    </form>
+    </form></section>
   </div>
 </main>
-<dialog id="dEd" aria-label="Editar produto"></dialog><div id="toast" role="status" popover="manual"></div>
-<script src="config.js"></script><script src="dados.js"></script><script src="painel.js"></script>
+<dialog id="dEd" aria-label="Editar produto"></dialog><dialog id="dVenda" aria-label="Registrar venda"></dialog><div id="toast" role="status" popover="manual"></div>
+<script src="config.js"></script><script src="dados.js"></script><script src="vendas.js"></script><script src="painel.js"></script>
 </body></html>

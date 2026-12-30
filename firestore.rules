@@ -5,6 +5,9 @@ service cloud.firestore {
     function ehAdmin() { return request.auth != null && request.auth.token.email in ['SEU-EMAIL-AQUI@exemplo.com']; }
     match /produtos/{id} { allow read: if true; allow write: if ehAdmin(); }
     match /config/{doc}  { allow read: if true; allow write: if ehAdmin(); }
+    // custo e vendas: só o administrador lê e escreve; visitante nunca vê
+    match /custos/{id}   { allow read, write: if ehAdmin(); }
+    match /vendas/{id}   { allow read, write: if ehAdmin(); }
     match /{documento=**} { allow read, write: if false; }
   }
 }
